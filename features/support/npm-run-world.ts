@@ -80,13 +80,17 @@ export class NpmRunWorld {
 						},
 						(error, stdout, stderr) => {
 							if (error && typeof error.code !== "number" && error.code !== "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") {
-								reject(error);
+								reject(new Error(error.message, { cause: error }));
 								return;
+							}
+							let code = 0;
+							if (error) {
+								code = typeof error.code === "number" ? error.code : 1;
 							}
 							resolve({
 								stdout,
 								stderr,
-								code: typeof error?.code === "number" ? error.code : error ? 1 : 0,
+								code,
 								killed: Boolean(error?.killed),
 								truncated: error?.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER",
 							});

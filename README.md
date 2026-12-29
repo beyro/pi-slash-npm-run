@@ -46,11 +46,22 @@ Pi shows a warning when `package.json` is missing, invalid, or contains no scrip
 
 ## Develop
 
-Run the checks with:
+Install the locked dependencies and run every check:
 
 ```bash
-npm install
+npm ci
 npm run check
 ```
 
-The BDD scenarios use Pi's real autocomplete provider. They also execute a temporary npm script and verify its rendered result.
+Run the individual verification steps when needed:
+
+```bash
+npm run typecheck
+npm run lint
+npm run test:unit
+npm run test:bdd
+```
+
+The Vitest unit tests mock Pi's extension API and cover validation, failures, and rendering. The BDD scenarios use Pi's real autocomplete provider and execute a temporary npm script.
+
+Coding agents should read `AGENTS.md` for the required workflow and project conventions.

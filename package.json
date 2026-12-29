@@ -1,0 +1,50 @@
+{
+  "name": "pi-slash-npm-run",
+  "version": "0.1.0",
+  "description": "A Pi extension for finding and running npm scripts with /npm-run",
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "files": [
+    "index.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "npm run typecheck && npm test",
+    "test": "npm run test:bdd",
+    "test:bdd": "bddgen && playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.12.0",
+    "@earendil-works/pi-tui": "1.12.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.19.0",
+    "playwright-bdd": "^10.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "npm"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beyro/pi-slash-npm-run.git"
+  },
+  "homepage": "https://github.com/beyro/pi-slash-npm-run#readme",
+  "bugs": {
+    "url": "https://github.com/beyro/pi-slash-npm-run/issues"
+  }
+}
